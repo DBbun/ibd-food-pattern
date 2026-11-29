@@ -161,10 +161,15 @@ function feedbackText() {
 
 const actions = {
   'setup-condition': (v) => { ctx.setup.condition = v; },
-  'setup-next': () => { ctx.setup.step = Math.min(4, ctx.setup.step + 1); window.scrollTo(0, 0); },
+  // Advancing a step replaces the question but not the buttons, so `restoreFocus` finds a
+  // `setup-next` on the new screen and leaves the reader sitting on it: you tap Continue and hear
+  // "Continue, button" again, with nothing to say that "Your health" is now the screen. Five
+  // screens go by in silence, including the safety one. Found by ear with VoiceOver on iOS,
+  // 2026-11-28; the accessibility tree cannot show it, because no element is wrong.
+  'setup-next': () => { ctx.setup.step = Math.min(4, ctx.setup.step + 1); window.scrollTo(0, 0); focusAfterRender('.setup h1'); },
   'setup-health': (v) => { const a = ctx.setup.health.conditions; const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); },
   'setup-tx': (v) => { const a = ctx.setup.health.treatments; const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); },
-  'setup-back': () => { ctx.setup.step = Math.max(0, ctx.setup.step - 1); window.scrollTo(0, 0); },
+  'setup-back': () => { ctx.setup.step = Math.max(0, ctx.setup.step - 1); window.scrollTo(0, 0); focusAfterRender('.setup h1'); },
   'setup-stools': (_, el) => {
     const label = stepperLabel(el);
     ctx.setup.normalStools = Math.max(0, ctx.setup.normalStools + Number(el.dataset.delta));
@@ -183,6 +188,10 @@ const actions = {
     commit();
     Object.assign(ctx, freshCtx());
     location.hash = '#today';
+    // The hash is already #today for anyone who came through `reset-all`, so no hashchange fires
+    // and nothing moves focus; `setup-finish` is gone from the new view, so focus falls to the
+    // body. Re-queried after a tick, so it lands on the real heading whichever render ran last.
+    focusAfterRender('#main h1');
     toast('Your trial is set up.');
   },
   'reset-all': () => {

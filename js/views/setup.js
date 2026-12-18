@@ -70,6 +70,10 @@ export function renderSetup(ctx) {
         <legend>Do any of these apply to you?</legend>
         <p class="hint">Tap all that apply, or none.</p>
         <div class="chips">${Object.entries(CONFIG.healthConditions).map(([k, label]) => chip('setup-health', k, label, has(k))).join('')}</div>
+        <dl class="term-hints">${Object.entries(CONFIG.healthConditions).map(([k, label]) => `
+          <dt>${esc(label)}</dt><dd>${esc(CONFIG.healthConditionHints[k] || '')}</dd>`).join('')}</dl>
+        <p class="hint">Not sure about one of these? Ask your IBD team before you start the diet. These answers
+        change the plan and the safety advice you are given.</p>
       </fieldset>
       <label class="field block">
         <span class="legend">Year you were diagnosed <span class="muted">(optional)</span></span>

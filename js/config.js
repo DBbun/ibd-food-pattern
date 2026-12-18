@@ -120,6 +120,17 @@ export const CONFIG = {
     stricture: 'A known stricture (narrowing)',
     diabetes: 'Diabetes',
   },
+  // Plain-language gloss for each of the above. The labels already carry a parenthetical, and a
+  // usability tester living with Crohn's still reported "the terms used were medical and I didn't
+  // know the answer to everything". Shown under the chips rather than inside them, so the chips
+  // stay tappable and the explanation is there for whoever needs it.
+  healthConditionHints: {
+    celiac: 'A reaction to gluten that a doctor has diagnosed. It is not the same as avoiding gluten because you feel better without it.',
+    ostomy: 'Surgery that took out your colon. Or surgery that brings the bowel out to an opening on your belly, worn with a bag.',
+    stricture: 'A narrowed section of bowel. Your team would have told you, usually after a scan or a colonoscopy.',
+    diabetes: 'Type 1 or type 2, including diabetes managed with diet alone.',
+  },
+
   treatments: {
     asa: 'Mesalamine (5-ASA)',
     steroid: 'Steroids (e.g. prednisone, budesonide)',

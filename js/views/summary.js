@@ -98,7 +98,9 @@ export function renderSummary(state, todayISO) {
   const statusText = {
     flag: (t) => `Symptoms rose after this test: ${esc(idxLabel)} ${fmt(t.windowMean)} vs. ${fmt(s.ref.mean)} maintenance average (+${fmt(t.delta)}).${t.rough ? ' You also marked a rough day.' : ''}`,
     unclear: () => 'Unclear: you marked a rough day during this test, which could be this food or an unrelated flare. Consider testing it again later.',
-    ok: (t) => `No clear change (${fmt(t.windowMean)} vs. ${fmt(s.ref.mean)} maintenance average).`,
+    // The neutral verdict says what it is NOT, because a tester asked "should I eat more or less
+    // of these?" after reading it. The app does not answer that, and now says so.
+    ok: (t) => `No clear change (${fmt(t.windowMean)} vs. ${fmt(s.ref.mean)} maintenance average). That is not a reason to eat more or less of it.`,
     insufficient: () => 'Not enough logged days to tell.',
     inProgress: () => 'Test in progress.',
     skipped: () => 'Not tested (marked "No").',

@@ -151,6 +151,10 @@ a { color: var(--accent); }
 .tag.new { border-color: var(--accent); }
 .foods { padding-left: 18px; margin: 8px 0 0; font-size: 0.92rem; }
 details summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.term-hints { margin: 10px 0 0; font-size: 0.9rem; }
+.term-hints dt { font-weight: 600; margin-top: 8px; }
+.term-hints dd { margin: 0; color: var(--muted); }
+.term-hints + .hint { margin-top: 12px; }
 .test-food { background: var(--surface); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
 .test-label { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em; color: var(--muted); margin: 0; }
 .test-name { font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; }
@@ -253,7 +257,10 @@ th { font-weight: 600; }
 .tests { list-style: none; padding: 0; margin: 8px 0; }
 .test { border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; background: var(--surface-2); display: grid; gap: 2px; }
 .test-flag { background: var(--flag-soft); }
-.test-ok { background: var(--ok-soft); }
+/* Deliberately NOT the success tint. "No clear change" is a neutral result, and a usability
+   tester with Crohn's read the green as advice, asking whether to eat more of the food. Colour
+   here means actionable: red for a flagged food, amber for unclear, neutral for everything else. */
+.test-ok { background: var(--surface-2); }
 .test-unclear { background: var(--warn-soft); }
 .test-food-name { font-weight: 700; }
 .test-flag .test-food-name::before { content: "⚑ "; color: var(--bad); }

@@ -173,7 +173,11 @@ function weeklyCard(state, ctx, date) {
       }).join('')}
     </div>
     <div class="actions">
-      <button type="button" class="btn primary" data-action="weekly-save">${w.items.length ? `Save (${w.items.length} selected)` : 'None of these'}</button>
+      <!-- Always reads as the same action. It used to flip between "Save (2 selected)" and
+           "None of these", so with nothing ticked the primary button looked like one more option
+           rather than the way forward; a usability tester reported the none controls differing
+           between cards. The verb is now constant and the parenthesis carries the state. -->
+      <button type="button" class="btn primary" data-action="weekly-save">Save (${w.items.length ? `${w.items.length} selected` : 'none of these'})</button>
     </div>
   </section>`;
 }
